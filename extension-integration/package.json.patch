@@ -1,0 +1,79 @@
+/*
+  package.json — merge these blocks into your existing extension manifest.
+  Do NOT replace the whole file; merge the keys into the matching top-level
+  sections. Comments (// ...) are illustrative — strip them before saving,
+  package.json does not allow comments.
+*/
+
+{
+  // ── contributes ─────────────────────────────────────────────────────
+  // Merge these into your existing "contributes" object.
+  "contributes": {
+
+    "commands": [
+      {
+        "command": "sqlTransformAgent.analyzeSql",
+        "title": "SQL: Analyze → Transformation Rules (Excel)",
+        "category": "SQL Transform Agent"
+      },
+      {
+        "command": "sqlTransformAgent.analyzeSqlLineageOnly",
+        "title": "SQL: Analyze → Lineage Only (skip LLM)",
+        "category": "SQL Transform Agent"
+      }
+    ],
+
+    "menus": {
+      // Right-click on a .sql file in the Explorer
+      "explorer/context": [
+        {
+          "when": "resourceExtname == .sql",
+          "command": "sqlTransformAgent.analyzeSql",
+          "group": "sqlTransformAgent@1"
+        },
+        {
+          "when": "resourceExtname == .sql",
+          "command": "sqlTransformAgent.analyzeSqlLineageOnly",
+          "group": "sqlTransformAgent@2"
+        }
+      ],
+      // Right-click inside the editor when a .sql file is open
+      "editor/context": [
+        {
+          "when": "resourceExtname == .sql",
+          "command": "sqlTransformAgent.analyzeSql",
+          "group": "sqlTransformAgent@1"
+        }
+      ],
+      // Right-click on the editor tab title
+      "editor/title/context": [
+        {
+          "when": "resourceExtname == .sql",
+          "command": "sqlTransformAgent.analyzeSql",
+          "group": "sqlTransformAgent@1"
+        }
+      ]
+    },
+
+    "configuration": {
+      "title": "SQL Transform Agent",
+      "properties": {
+        "sqlTransformAgent.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Python executable. Leave empty to use 'python' from PATH. Point to .venv\\Scripts\\python.exe for best results."
+        }
+      }
+    }
+  },
+
+  // ── activationEvents ────────────────────────────────────────────────
+  // Merge these into your existing "activationEvents" array.
+  // (If you're using activation-on-command, these two entries ensure the
+  //  extension loads the first time someone invokes either command.)
+  "activationEvents": [
+    "onCommand:sqlTransformAgent.analyzeSql",
+    "onCommand:sqlTransformAgent.analyzeSqlLineageOnly",
+    "onLanguage:sql"
+  ]
+}
